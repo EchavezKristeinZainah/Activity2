@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Activity 2</title>
+</head>
+
+<body>
+
+<h2>Array Search 𐙚 </h2>
+
+<p>Array: <span id="array"></span></p>
+
+<hr>
+
+<label>choose a value to search:</label>
+<input type="text" id="searchValue">
+<button onclick="search()">Search</button>
+
+<hr>
+
+<p id="result"></p>
+
+<script>
+
+let searchArray = [10, 20, 30, 40, 50];
+
+document.getElementById("array").textContent = searchArray;
+
+function search() {
+
+    let searchValue = Number(document.getElementById("searchValue").value);
+    let found = false;
+    let result = "";
+
+    for (let i = 0; i < searchArray.length; i++) {
+
+        if (searchArray[i] === searchValue) {
+            result += "Value: " + searchArray[i] + "<br>";
+            result += "Found Index at : " + i + "<br>";
+            found = true;
+        }
+
+    }
+
+    if (!found) {
+        result = "Value cannot be found";
+    }
+
+ 
+    document.getElementById("result").innerHTML = result;
+}
+
+</script>
+
+</body>
+</html>
